@@ -22,7 +22,7 @@ async function buscarPedido() {
     let response = await fetch(url);
     let dados = await response.json();
 
-    let resultado = dados.find(item => item.Pedido == pedido);
+    let resultado = dados.find(item => item.Pedido.trim() == pedido);
 
     if (resultado) {
         document.getElementById("resultado").innerHTML =
