@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Consulta de Pedido</title>
+  <meta charset="UTF-8">
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+
+<h2>Consulta de Pedido</h2>
+
+<input type="text" id="pedido" placeholder="Digite seu pedido">
+<button onclick="buscarPedido()">Consultar</button>
+
+<p id="resultado"></p>
+
+<script>
+async function buscarPedido() {
+    let pedido = document.getElementById("pedido").value;
+
+    let url = "COLE_AQUI_SUA_API";
+
+    let response = await fetch(url);
+    let dados = await response.json();
+
+    let resultado = dados.find(item => item.Pedido == pedido);
+
+    if (resultado) {
+        document.getElementById("resultado").innerHTML =
+            "Status: " + resultado.Status + "<br>" +
+            "Data: " + resultado.Data + "<br>" +
+            "Obs: " + resultado.Observacao;
+    } else {
+        document.getElementById("resultado").innerHTML = "Pedido não encontrado";
+    }
+}
+</script>
+
+</body>
+</html>
